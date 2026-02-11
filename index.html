@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f18" />
+  <title>Peak Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <div class="appname">Peak Tracker</div>
+      <div class="sub">Hybrid: Productive UI + RPG</div>
+    </div>
+
+    <div class="hud">
+      <div class="pill">
+        <div class="pill-label">Rank</div>
+        <div id="rankValue" class="pill-value">E</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">XP Today</div>
+        <div id="xpTodayValue" class="pill-value">0</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">Overall Streak</div>
+        <div id="overallStreakValue" class="pill-value">0</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="calendar">Calendar</button>
+    <button class="tab" data-tab="stats">Stats</button>
+    <button class="tab" data-tab="habits">Habits</button>
+    <button class="tab" data-tab="rpg">RPG</button>
+  </nav>
+
+  <main class="content">
+    <!-- TODAY -->
+    <section id="tab-today" class="tabview active">
+      <div class="section-head">
+        <h2>Today</h2>
+        <div class="muted" id="todayDateText"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">Morning</div>
+        <div id="list-morning" class="list"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">Afternoon</div>
+        <div id="list-afternoon" class="list"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-title">Night</div>
+        <div id="list-night" class="list"></div>
+      </div>
+
+      <div class="hint">
+        <div>Swipe <b>right</b> to complete ✅</div>
+        <div>Swipe <b>left</b> to skip ⏭️ (pauses streak)</div>
+        <div>Leave it untouched → missed ❌ at midnight (resets streak)</div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="tab-calendar" class="tabview">
+      <div class="section-head">
+        <h2>Calendar</h2>
+        <div class="muted">Tap a day to inspect results.</div>
+      </div>
+      <div id="calendarGrid" class="calendar"></div>
+      <div id="dayDetail" class="panel hidden"></div>
+    </section>
+
+    <!-- STATS -->
+    <section id="tab-stats" class="tabview">
+      <div class="section-head">
+        <h2>Stats</h2>
+        <div class="muted">Trends + streaks (local-only).</div>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">Level</div>
+          <div id="levelText" class="big">1</div>
+          <div id="xpTotalText" class="muted">Total XP: 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Best Overall Streak</div>
+          <div id="bestOverallStreak" class="big">0</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Per-habit streaks</div>
+        <div id="habitStreaks" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section id="tab-habits" class="tabview">
+      <div class="section-head">
+        <h2>Habits</h2>
+        <div class="muted">Add/edit your habits. All habits = 25 XP.</div>
+      </div>
+
+      <form id="habitForm" class="panel">
+        <div class="panel-title">Add Habit</div>
+
+        <div class="form-row">
+          <label>Name</label>
+          <input id="habitName" type="text" placeholder="e.g., Workout" required />
+        </div>
+
+        <div class="form-row">
+          <label>Group</label>
+          <select id="habitGroup">
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Type</label>
+          <select id="habitType">
+            <option value="check">Checkbox</option>
+            <option value="number">Numeric (target)</option>
+          </select>
+        </div>
+
+        <div class="form-row" id="targetRow">
+          <label>Target (minimum)</label>
+          <input id="habitTarget" type="number" min="0" step="1" value="1" />
+        </div>
+
+        <div class="form-row">
+          <label>Stat</label>
+          <select id="habitStat">
+            <option>Strength</option>
+            <option>Discipline</option>
+            <option>Health</option>
+            <option>Grades</option>
+            <option>Money</option>
+            <option>Intelligence</option>
+          </select>
+        </div>
+
+        <button class="primary" type="submit">Add Habit</button>
+      </form>
+
+      <div class="panel">
+        <div class="panel-title">Your Habits</div>
+        <div id="habitManagerList" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- RPG -->
+    <section id="tab-rpg" class="tabview">
+      <div class="section-head">
+        <h2>RPG</h2>
+        <div class="muted">XP → Level → Rank + Stat growth.</div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">Overall Rank</div>
+          <div id="overallRank" class="big">E</div>
+          <div class="muted">Based on total XP/level</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Daily Quests</div>
+          <div id="questText" class="muted"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Stats</div>
+        <div id="statsGrid" class="statsgrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
